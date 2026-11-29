@@ -122,6 +122,7 @@ test('streamed homepage still supports section links and mobile layout', async (
   await page.goto('/');
   for (const width of [320, 360, 390]) {
     await page.setViewportSize({ width, height: 844 });
+    await expect(page.locator('.hero-name')).toHaveCSS('white-space', 'nowrap');
     for (const selector of ['.hero-name', '.hero-description']) {
       const bounds = await page.locator(selector).evaluate(element => {
         const rect = element.getBoundingClientRect();
@@ -137,6 +138,8 @@ test('streamed homepage still supports section links and mobile layout', async (
       expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.clientWidth);
     }
   }
+  await expect(page.locator('.hero-description')).toHaveText('aka Burnomus14');
+  await expect(page.locator('.hero-brand-placeholder')).toHaveCount(0);
   await page.goto('/#about');
   await expect(page.locator('#about')).toBeInViewport();
   await expect(page.locator('.about-copy')).toContainText("I'm Onesmus. I have always had an interest in technology, computers, programming, and design.");

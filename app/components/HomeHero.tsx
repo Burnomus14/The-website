@@ -36,9 +36,7 @@ export default function HomeHero({ environmentLabel, isCollege = false }: {
             <AnimatedText text="Onesmus Schngor" className="hero-name-entrance" inverse />
           </h1>
           <div className="hero-description">
-            <span>aka</span>
-            <span className="hero-brand-placeholder" aria-hidden="true" />
-            <span className="hero-alias">Alias Burnomus14</span>
+            <span>aka <span className="hero-handle">Burnomus14</span></span>
           </div>
         </div>
         <a href="#about" className="hero-scroll-indicator" aria-label="Scroll to About">
