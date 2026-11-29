@@ -779,15 +779,30 @@ html[data-theme="dark"] .hero-theme-asset-dark {
 
   .hero-intro {
     gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding-inline: 16px;
+    box-sizing: border-box;
   }
 
   .hero-name {
-    font-size: clamp(42px, 14vw, 58px);
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(30px, 10.5vw, 44px);
+    line-height: 1.08;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
-  .hero-subtitle,
-  .hero-description {
+  .hero-subtitle {
     font-size: 24px;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    flex-wrap: wrap;
+    font-size: clamp(17px, 5.6vw, 24px);
+    white-space: normal;
   }
 
 
@@ -1970,6 +1985,17 @@ html[data-theme="dark"] .hero-theme-asset-dark {
   transform: scale(1.06);
 }
 
+.project-app-card--light .project-app-card-action {
+  border: 1px solid #596366;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.project-app-card--light .project-app-card-action:hover,
+.project-app-card--light .project-app-card-action:focus-visible {
+  background: #f2f5f5;
+}
+
 .project-app-card-action:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -2056,6 +2082,21 @@ html[data-theme="dark"] .hero-theme-asset-dark {
 .project-app-card-link-action:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.project-app-card--light .project-app-card-link-action {
+  border-color: #596366;
+  background: #fff;
+  color: #111;
+}
+
+.project-app-card--light .project-app-card-link-action.is-primary {
+  background: #fff;
+}
+
+.project-app-card--light .project-app-card-link-action:hover,
+.project-app-card--light .project-app-card-link-action:focus-visible {
+  background: #f2f5f5;
 }
 
 /* =============================================

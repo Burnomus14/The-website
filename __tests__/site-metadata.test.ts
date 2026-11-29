@@ -28,6 +28,8 @@ it.each([
 ] as const)('serves metadata and sitemap for host %s regardless of content override cookies', async (host, edition, canonical, indexable) => {
   (headers as jest.Mock).mockResolvedValue(new Headers({ host: 'localhost:3100', 'x-forwarded-host': host }));
   const metadata = await routeMetadata('/blog', 'Blog', 'Blog description');
+  expect(metadata.title).toBe('Blog | Onesmus Schngor');
+  expect(metadata.openGraph?.title).toBe('Blog | Onesmus Schngor');
   expect(metadata.alternates?.canonical).toBe(`${canonical}/blog`);
   expect(metadata.robots).toEqual(indexable ? undefined : { index: false, follow: true });
   const rules = await robots();

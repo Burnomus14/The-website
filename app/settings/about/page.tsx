@@ -96,7 +96,7 @@ function AboutContent() {
             }}
           >
             <div className="title" style={{ paddingBottom: 0 }}>
-              <AnimatedText text="That Josh Guy" />
+              <AnimatedText text="Onesmus Schngor" />
             </div>
             <div
               className="information-wrapper"

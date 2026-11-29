@@ -331,7 +331,7 @@ function DemoListItems() {
           <div className="list-item-content">
             <div className="body-text">Bluetooth</div>
             <div className="information-wrapper">
-              <div className="information">That Josh Guy</div>
+              <div className="information">Onesmus Schngor</div>
             </div>
           </div>
           <div className="list-item-separator" />

@@ -97,7 +97,7 @@ test('blog route retains its stylesheet and responsive layouts on both editions'
   await expect.poll(() => page.evaluate(()=>Array.from(document.styleSheets).some(sheet=>{
    try {return Array.from(sheet.cssRules).some(rule=>rule.cssText.includes('.post-hero-card'));} catch{return false;}
   }))).toBe(true);
-  await expect(page).toHaveTitle('Blog | That Josh Guy');
+  await expect(page).toHaveTitle('Blog | Onesmus Schngor');
   if(await page.locator('.blog-index-card:visible').count()) {
     expect(await page.locator('.floating-search-anchor:visible').evaluate(el=>getComputedStyle(el).position)).toBe('fixed');
     expect(await page.locator('.blog-card-container').first().evaluate(el=>el.getBoundingClientRect().height)).toBeGreaterThan(150);

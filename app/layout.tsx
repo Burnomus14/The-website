@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: !site.indexable ? { index: false, follow: true } : undefined,
     title,
     description,
-    keywords: 'Onesmus Schngor, That Josh Guy, UI/UX Designer, Graphic Designer, Web Developer, Writer, Portfolio, Freelance, Creative',
+    keywords: 'Onesmus Schngor, UI/UX Designer, Graphic Designer, Web Developer, Writer, Portfolio, Freelance, Creative',
     authors: [{ name: 'Onesmus Schngor' }],
     openGraph: {
       type: 'website',

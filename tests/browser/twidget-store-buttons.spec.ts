@@ -57,3 +57,35 @@ test('Twidget store actions follow the flag and fit desktop and mobile cards', a
   await expect(page.locator('#flag-toggle-twidget-store-buttons-enabled')).toBeChecked();
   expect(errors).toEqual([]);
 });
+
+test('light-tone project buttons keep a clear boundary against the card', async ({ page, context, baseURL }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.addInitScript(() => localStorage.setItem('theme', 'light'));
+  await context.addCookies([
+    { name: 'ff-projects-enabled', value: 'true', url: baseURL! },
+  ]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const controls = page.locator(
+    '.project-app-card--light .project-app-card-action, .project-app-card--light .project-app-card-link-action',
+  );
+  await expect(controls.first()).toBeVisible();
+  for (const control of await controls.all()) {
+    const contrast = await control.evaluate(element => {
+      const style = getComputedStyle(element);
+      const rgb = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+      const luminance = (color: string) => {
+        const channels = rgb(color).map(channel => {
+          const value = channel / 255;
+          return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+      };
+      const border = luminance(style.borderTopColor);
+      const background = luminance(style.backgroundColor);
+      return (Math.max(border, background) + 0.05) / (Math.min(border, background) + 0.05);
+    });
+    expect(contrast).toBeGreaterThanOrEqual(3);
+  }
+});

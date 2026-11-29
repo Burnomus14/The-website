@@ -119,6 +119,24 @@ test('article images stay optimized after hydration and lightbox uses the origin
 
 test('streamed homepage still supports section links and mobile layout', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const selector of ['.hero-name', '.hero-description']) {
+      const bounds = await page.locator(selector).evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        return {
+          left: rect.left,
+          right: rect.right,
+          scrollWidth: element.scrollWidth,
+          clientWidth: element.clientWidth,
+        };
+      });
+      expect(bounds.left).toBeGreaterThanOrEqual(0);
+      expect(bounds.right).toBeLessThanOrEqual(width);
+      expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.clientWidth);
+    }
+  }
   await page.goto('/#about');
   await expect(page.locator('#about')).toBeInViewport();
   await expect(page.locator('.about-copy')).toContainText("I'm Onesmus. I have always had an interest in technology, computers, programming, and design.");
