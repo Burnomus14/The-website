@@ -2024,6 +2024,19 @@ html[data-theme="dark"] .hero-theme-asset-dark {
   background: rgba(252, 252, 255, 0.92);
 }
 
+.project-app-card--light .project-app-card-actions .project-app-card-action {
+  border: 1px solid #596366;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.project-app-card--light .project-app-card-actions .project-app-card-action:hover,
+.project-app-card--light .project-app-card-actions .project-app-card-action:focus-visible {
+  background: #f2f5f5;
+}
+
 .project-app-card-store-icon {
   width: 24px;
   height: 24px;

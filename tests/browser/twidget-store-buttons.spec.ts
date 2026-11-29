@@ -63,29 +63,43 @@ test('light-tone project buttons keep a clear boundary against the card', async 
   await page.addInitScript(() => localStorage.setItem('theme', 'light'));
   await context.addCookies([
     { name: 'ff-projects-enabled', value: 'true', url: baseURL! },
+    { name: 'ff-twidget-store-buttons-enabled', value: 'true', url: baseURL! },
   ]);
-  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
 
   const controls = page.locator(
     '.project-app-card--light .project-app-card-action, .project-app-card--light .project-app-card-link-action',
   );
-  await expect(controls.first()).toBeVisible();
-  for (const control of await controls.all()) {
-    const contrast = await control.evaluate(element => {
-      const style = getComputedStyle(element);
-      const rgb = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
-      const luminance = (color: string) => {
-        const channels = rgb(color).map(channel => {
-          const value = channel / 255;
-          return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-        });
-        return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
-      };
-      const border = luminance(style.borderTopColor);
-      const background = luminance(style.backgroundColor);
-      return (Math.max(border, background) + 0.05) / (Math.min(border, background) + 0.05);
-    });
-    expect(contrast).toBeGreaterThanOrEqual(3);
+  const twidgetStoreButtons = page.locator(
+    '.project-app-card--light .project-app-card-actions .project-app-card-action',
+  );
+  for (const width of [390, 768, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.mouse.move(width - 1, 0);
+    await expect(controls.first()).toBeVisible();
+    for (const control of await controls.all()) {
+      await expect(control).toBeVisible();
+      const contrast = await control.evaluate(element => {
+        const style = getComputedStyle(element);
+        const rgb = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+        const luminance = (color: string) => {
+          const channels = rgb(color).map(channel => {
+            const value = channel / 255;
+            return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+          });
+          return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+        };
+        const border = luminance(style.borderTopColor);
+        const background = luminance(style.backgroundColor);
+        return (Math.max(border, background) + 0.05) / (Math.min(border, background) + 0.05);
+      });
+      expect(contrast).toBeGreaterThanOrEqual(3);
+    }
+
+    for (const button of await twidgetStoreButtons.all()) {
+      await expect(button).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      await expect(button).toHaveCSS('border-top-color', 'rgb(89, 99, 102)');
+      await button.click({ trial: true });
+    }
   }
 });
