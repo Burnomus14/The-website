@@ -146,7 +146,7 @@ code, pre, kbd, samp, tt {
 }
 
 :root {
-    --body: 'One UI Sans APP VF';
+    --body: 'One UI Sans';
     --font-size-2xs: 11px;
     --body-size: 14px;
     --subheading-size: 18px;

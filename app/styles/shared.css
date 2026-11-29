@@ -855,17 +855,32 @@ button.media-card:hover {
   box-sizing: border-box;
   border-radius: var(--br-9xl);
   background-color: var(--container-background);
+  color: var(--primary);
+  text-decoration: none;
+  transition: transform 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.donation-card:hover {
+  transform: translateY(-1px);
+  background-color: var(--container-background-hover);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.donation-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
 .donation-icon {
-  display: grid;
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 50%;
-  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
+  display: block;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 64px;
+  box-sizing: border-box;
+  padding: 4px;
+  border-radius: var(--br-lg);
+  background-color: #111113;
+  object-fit: contain;
 }
 
 .donation-card .list-item-content {
@@ -873,32 +888,10 @@ button.media-card:hover {
   gap: 8px;
 }
 
-.donation-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-start;
-  gap: 8px;
-  margin-top: 4px;
-  padding: 11px 18px;
-  border-radius: var(--br-lg);
-  background-color: var(--accent-control);
-  color: var(--on-accent);
-  font-family: var(--body);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
-}
-
-.donation-action:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 24%, transparent);
-}
-
-.donation-action:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
+.donation-card-arrow {
+  flex: 0 0 20px;
+  align-self: center;
+  color: var(--secondary);
 }
 
 @media screen and (max-width: 420px) {
@@ -909,9 +902,9 @@ button.media-card:hover {
   }
 
   .donation-icon {
-    flex-basis: 40px;
-    width: 40px;
-    height: 40px;
+    flex-basis: 36px;
+    width: 36px;
+    height: 58px;
   }
 }
 

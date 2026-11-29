@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Footer from '../components/Footer';
 import TopAppBar from "../components/TopAppBar";
 import { Discord, Telegram } from '@thatjoshguy/oneui-icons';
@@ -36,34 +37,31 @@ export default function Contact() {
                 <div className="section-header">
                   <h2 className="title">Support my work</h2>
                 </div>
-                <div className="donation-card">
-                  <div className="donation-icon" aria-hidden="true">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M8 4H16L15.2 20H8.8L8 4Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-                      <path d="M10 4V2H12.5L14 4M9 9.5H15" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                      <circle cx="10.5" cy="12.5" r="0.8" fill="currentColor" />
-                      <circle cx="13.5" cy="15.5" r="0.8" fill="currentColor" />
-                    </svg>
-                  </div>
+                <a
+                  className="donation-card"
+                  href="https://buymesoda.com/6WHOMFPSVYObEi5QbQTDPxWdQPM2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Buy Me Soda (opens in a new tab)"
+                >
+                  <Image
+                    className="donation-icon"
+                    src="/images/home/contact/buy-me-soda-icon.png"
+                    width={177}
+                    height={284}
+                    alt=""
+                    aria-hidden="true"
+                  />
                   <div className="list-item-content">
                     <div className="body-text">Buy Me Soda</div>
                     <div className="information-wrapper">
                       <div className="information">Support my work with a soda.</div>
                     </div>
-                    <a
-                      className="donation-action"
-                      href="https://buymesoda.com/6WHOMFPSVYObEi5QbQTDPxWdQPM2"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Buy me a soda (opens in a new tab)"
-                    >
-                      <span>Buy me a soda</span>
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M7 17L17 7M8 7H17V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </a>
                   </div>
-                </div>
+                  <svg className="donation-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17L17 7M8 7H17V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
               </div>
               <div className="section">
                 <div className="section-header">
