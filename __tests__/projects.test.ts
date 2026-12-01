@@ -51,7 +51,11 @@ it('parses project tags and labeled links while rejecting unsafe link data', asy
     bodyUrl: 'https://github.com/example/audio',
     actionUrl: '',
     tags: ['Audio', 'EQ'],
-    links: [{ label: 'Download', url: 'https://example.com/download', primary: true }],
+    links: [
+      { label: 'Download', url: 'https://example.com/download', primary: true },
+      { label: 'GitHub', url: 'https://github.com/example/audio', icon: 'github' },
+      { label: 'Preview', url: 'https://example.com/preview', icon: 'open' },
+    ],
   };
   read.mockResolvedValue([
     project,
@@ -63,7 +67,11 @@ it('parses project tags and labeled links while rejecting unsafe link data', asy
     thumbnail: '/audio.png',
     description: 'Audio presets',
     tags: ['Audio', 'EQ'],
-    links: [{ label: 'Download', url: 'https://example.com/download', primary: true }],
+    links: [
+      { label: 'Download', url: 'https://example.com/download', primary: true },
+      { label: 'GitHub', url: 'https://github.com/example/audio', icon: 'github' },
+      { label: 'Preview', url: 'https://example.com/preview', icon: 'open' },
+    ],
     bodyUrl: 'https://github.com/example/audio',
     tone: 'dark',
     action: 'link',
@@ -72,19 +80,93 @@ it('parses project tags and labeled links while rejecting unsafe link data', asy
 });
 
 it('skips malformed cards and unsafe links without losing valid cards', async () => {
+  const thisWebsite = DEFAULT_PROJECTS.find(({ title }) => title === 'This website')!;
   read.mockResolvedValue([
     null, { ...DEFAULT_PROJECTS[0], thumbnail: 'javascript:alert(1)' },
     { ...DEFAULT_PROJECTS[0], actionUrl: '//evil.example' },
     { ...DEFAULT_PROJECTS[0], tone: 'invalid' },
     { ...DEFAULT_PROJECTS[0], actionIcon: 'unknown' },
-    DEFAULT_PROJECTS[3],
+    thisWebsite,
   ]);
-  expect(await getProjects()).toEqual([DEFAULT_PROJECTS[3]]);
+  expect(await getProjects()).toEqual([thisWebsite]);
+});
+
+it('uses a GitHub icon for the Equalizer314 Get the app action', async () => {
+  read.mockResolvedValue([{
+    title: 'Equalizer314 Setup',
+    thumbnail: '/images/home/projects/blur-widget-card.png',
+    description: 'Equalizer setup',
+    links: [
+      { label: 'Download portal', url: 'https://burnomus14.github.io/Equalizer314-Setup/', primary: true },
+      { label: 'Get the app', url: 'https://github.com/bearinmindcat/Equalizer314/releases' },
+    ],
+  }]);
+
+  expect((await getProjects())[0].links).toEqual([
+    { label: 'Download portal', url: 'https://burnomus14.github.io/Equalizer314-Setup/', primary: true, icon: 'download' },
+    { label: 'Get the app', url: 'https://github.com/bearinmindcat/Equalizer314/releases', icon: 'github' },
+  ]);
+});
+
+it('includes the ISP installation management project with preview and GitHub links', async () => {
+  delete process.env.EDGE_CONFIG;
+
+  const project = DEFAULT_PROJECTS.find(({ title }) => title === 'ISP Installation Management');
+  expect(project).toMatchObject({
+    thumbnail: 'https://res.cloudinary.com/wh0fhd8h/image/upload/v1795649334/images/home/projects/twidget-card.png',
+    actionUrl: 'https://burnomus14.github.io/ISP-INSTALLATION-MANAGEMENT-DEMO/',
+    bodyUrl: 'https://github.com/Burnomus14/ISP-INSTALLATION-MANAGEMENT-DEMO',
+  });
+  expect(project?.links).toEqual([
+    {
+      label: 'Preview',
+      url: 'https://burnomus14.github.io/ISP-INSTALLATION-MANAGEMENT-DEMO/',
+      primary: true,
+      icon: 'open',
+    },
+    {
+      label: 'GitHub',
+      url: 'https://github.com/Burnomus14/ISP-INSTALLATION-MANAGEMENT-DEMO',
+      icon: 'github',
+    },
+  ]);
+
+  process.env.EDGE_CONFIG = 'test-connection';
+});
+
+it('places ISP third and includes Farm Machinery preview and GitHub actions', () => {
+  expect(DEFAULT_PROJECTS.map(({ title }) => title)).toEqual([
+    'The Collection',
+    'Equalizer314 Setup',
+    'ISP Installation Management',
+    'Farm Machinery Infographics',
+    'This website',
+  ]);
+
+  const farm = DEFAULT_PROJECTS.find(({ title }) => title === 'Farm Machinery Infographics');
+  expect(farm).toMatchObject({
+    thumbnail: '/images/home/projects/farm-machinery-promo.svg',
+    bodyUrl: 'https://github.com/Burnomus14/farm-machinery-infographics',
+    actionUrl: 'https://github.com/Burnomus14/farm-machinery-infographics',
+  });
+  expect(farm?.links).toEqual([
+    {
+      label: 'Preview',
+      url: 'https://burnomus14.github.io/farm-machinery-infographics/',
+      icon: 'open',
+    },
+    {
+      label: 'GitHub',
+      url: 'https://github.com/Burnomus14/farm-machinery-infographics',
+      icon: 'github',
+    },
+  ]);
 });
 
 it('keeps the stock This website action but clears its preview links', async () => {
+  const thisWebsite = DEFAULT_PROJECTS.find(({ title }) => title === 'This website')!;
   read.mockResolvedValue([{
-    ...DEFAULT_PROJECTS[3],
+    ...thisWebsite,
     action: 'link',
     bodyUrl: 'https://example.com',
     actionUrl: 'https://example.com/preview',
@@ -92,10 +174,10 @@ it('keeps the stock This website action but clears its preview links', async () 
   }]);
 
   expect(await getProjects()).toEqual([{
-    title: DEFAULT_PROJECTS[3].title,
-    thumbnail: DEFAULT_PROJECTS[3].thumbnail,
-    description: DEFAULT_PROJECTS[3].description,
-    tone: DEFAULT_PROJECTS[3].tone,
+    title: thisWebsite.title,
+    thumbnail: thisWebsite.thumbnail,
+    description: thisWebsite.description,
+    tone: thisWebsite.tone,
     action: 'copy-current-url',
     actionIcon: 'link',
   }]);

@@ -10,6 +10,7 @@ export interface ProjectLink {
   label: string;
   url: string;
   primary?: boolean;
+  icon?: "github" | "open" | "download";
 }
 
 export interface Project {
@@ -43,6 +44,7 @@ export const DEFAULT_PROJECTS: Project[] = [
         label: "Preview",
         url: "https://website-2r4b.onrender.com/",
         primary: true,
+        icon: "open",
       },
     ],
     tone: "light",
@@ -62,10 +64,12 @@ export const DEFAULT_PROJECTS: Project[] = [
         label: "Download portal",
         url: "https://burnomus14.github.io/Equalizer314-Setup/",
         primary: true,
+        icon: "download",
       },
       {
         label: "Get the app",
         url: "https://github.com/bearinmindcat/Equalizer314/releases",
+        icon: "github",
       },
     ],
     tone: "dark",
@@ -74,17 +78,46 @@ export const DEFAULT_PROJECTS: Project[] = [
     actionUrl: "https://burnomus14.github.io/Equalizer314-Setup/",
   },
   {
-    title: "Farm Machinery Infographics",
-    thumbnail: "/images/home/projects/one-ui-design-kit-card.png",
-    description: "Infographics explaining farm machinery.",
-    tags: ["Agriculture", "Education"],
-    bodyUrl: "https://github.com/Burnomus14/farm-machinery-infographics",
-    actionUrl: "https://lovable.dev/preview/zYnnqyHptJg9aWhvEhMfYcpangAhss3vusse",
+    title: "ISP Installation Management",
+    thumbnail: "https://res.cloudinary.com/wh0fhd8h/image/upload/v1795649334/images/home/projects/twidget-card.png",
+    description: "A management demo for planning, tracking, and organizing ISP installations.",
+    tags: ["Website", "Management"],
+    bodyUrl: "https://github.com/Burnomus14/ISP-INSTALLATION-MANAGEMENT-DEMO",
+    actionUrl: "https://burnomus14.github.io/ISP-INSTALLATION-MANAGEMENT-DEMO/",
     links: [
       {
         label: "Preview",
-        url: "https://lovable.dev/preview/zYnnqyHptJg9aWhvEhMfYcpangAhss3vusse",
+        url: "https://burnomus14.github.io/ISP-INSTALLATION-MANAGEMENT-DEMO/",
         primary: true,
+        icon: "open",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/Burnomus14/ISP-INSTALLATION-MANAGEMENT-DEMO",
+        icon: "github",
+      },
+    ],
+    tone: "dark",
+    action: "link",
+    actionIcon: "open",
+  },
+  {
+    title: "Farm Machinery Infographics",
+    thumbnail: "/images/home/projects/farm-machinery-promo.svg",
+    description: "Infographics explaining farm machinery.",
+    tags: ["Agriculture", "Education"],
+    bodyUrl: "https://github.com/Burnomus14/farm-machinery-infographics",
+    actionUrl: "https://github.com/Burnomus14/farm-machinery-infographics",
+    links: [
+      {
+        label: "Preview",
+        url: "https://burnomus14.github.io/farm-machinery-infographics/",
+        icon: "open",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/Burnomus14/farm-machinery-infographics",
+        icon: "github",
       },
     ],
     tone: "dark",
@@ -126,13 +159,21 @@ function projectFromConfig(value: unknown): Project | null {
       const label = typeof link.label === 'string' ? link.label.trim() : '';
       const url = typeof link.url === 'string' ? safeContentHref(link.url) : '';
       if (!label || !url || url.startsWith('#') ||
-          (link.primary !== undefined && typeof link.primary !== 'boolean')) return null;
+          (link.primary !== undefined && typeof link.primary !== 'boolean') ||
+          (link.icon !== undefined && link.icon !== 'github' && link.icon !== 'open' && link.icon !== 'download')) return null;
       links.push({
         label,
         url,
         ...(typeof link.primary === 'boolean' ? { primary: link.primary } : {}),
+        ...(typeof link.icon === 'string' ? { icon: link.icon as "github" | "open" | "download" } : {}),
       });
     }
+  }
+  if (item.title.trim().toLowerCase() === 'equalizer314 setup') {
+    const downloadPortal = links.find(link => link.label === 'Download portal');
+    if (downloadPortal) downloadPortal.icon = 'download';
+    const getTheApp = links.find(link => link.label === 'Get the app');
+    if (getTheApp) getTheApp.icon = 'github';
   }
   const tone = item.tone ?? 'dark';
   const action = isThisWebsite ? 'copy-current-url' : item.action ?? 'link';
