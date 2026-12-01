@@ -1,17 +1,30 @@
 # Render deployment
 
-The existing Render Web Service is linked to this repository. Deployments from
-the connected branch start automatically when code is pushed. This is separate
-from the existing Vercel deployment.
+This repository includes a root-level `render.yaml` Blueprint for a Node.js
+Web Service named `tjg-website-web`. It runs the Next.js production server;
+this app is not a static export.
+
+## Set up the Web Service
+
+In the Render Dashboard, create a Blueprint connected to this repository and
+deploy the Blueprint from the branch you want to use. It creates a separate
+Web Service with these commands:
+
+- Build: `npm ci && npm run build`
+- Start: `npm start`
+
+The existing Static Site is not changed. Render does not allow changing a
+Static Site into a Web Service, and the static publish directory error cannot
+be fixed by creating a `Public` folder. Verify the new Web Service before
+switching any custom domain or retiring the old Static Site.
 
 ## Service settings
 
 - Runtime: Node.js 24 (selected by `.nvmrc`)
-- Build command: `npm ci && npm run build`
-- Start command: `npm start`
+- Service type: Web Service (`runtime: node` in the Blueprint)
 
-In the Render service's Environment settings, set
-`NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` to the Cloudinary cloud name used for the
+When prompted during Blueprint setup, set
+`NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` to the Cloudinary cloud name used for
 uploaded public images. The Cloudinary API key and secret are only needed for
 uploads and must not be added to Render.
 

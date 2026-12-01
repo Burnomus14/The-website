@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: tjg-website-web
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
+        sync: false
